@@ -1,0 +1,105 @@
+# MNIST CNN Configuration
+# This file contains all the hyperparameters and settings for the MNIST CNN model
+
+# Model Configuration
+model:
+  type: "SimpleCNN"
+  architecture:
+    # Convolutional layers
+    conv_layers:
+      - filters: 32
+        kernel_size: [3, 3]
+        activation: "relu"
+      - filters: 64
+        kernel_size: [3, 3]
+        activation: "relu"
+    
+    # Dense layers
+    dense_layers:
+      - units: 64
+        activation: "relu"
+        dropout_rate: 0.5
+    
+    # Output layer
+    output_units: 10
+    output_activation: "softmax"
+
+# Dataset Configuration
+dataset:
+  name: "mnist"
+  source: "tensorflow.keras.datasets.mnist"
+  validation_split: 0.1    # 10% of training data for validation
+  test_split: null         # MNIST has predefined test set
+  random_state: 42
+
+# Preprocessing Configuration
+preprocessing:
+  normalize: true
+  normalization_range: [0, 1]  # Scale pixels from [0,255] to [0,1]
+  reshape_input: true
+  target_shape: [28, 28, 1]    # Add channel dimension for CNN
+  one_hot_encode: true         # One-hot encode labels
+
+# Training Configuration
+training:
+  epochs: 10
+  batch_size: 128
+  learning_rate: 0.001
+  optimizer: "adam"
+  loss_function: "categorical_crossentropy"
+  metrics: ["accuracy"]
+  
+  # Early stopping (optional)
+  early_stopping:
+    monitor: "val_loss"
+    patience: 3
+    restore_best_weights: true
+  
+  # Learning rate scheduling (optional)
+  reduce_lr_on_plateau:
+    monitor: "val_loss"
+    factor: 0.2
+    patience: 2
+    min_lr: 0.0001
+  
+  save_model: true
+  save_best_only: true
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+  plot_confusion_matrix: true
+  plot_training_history: true
+  plot_sample_predictions: true
+  num_sample_predictions: 10
+
+# Data Augmentation (optional - set enabled: false to disable)
+data_augmentation:
+  enabled: false  # Set to true for better generalization
+  rotation_range: 10
+  width_shift_range: 0.1
+  height_shift_range: 0.1
+  zoom_range: 0.1
+
+# Output Configuration
+output:
+  model_save_path: "saved_models/"
+  plots_save_path: "plots/"
+  results_save_path: "results/"
+  logs_save_path: "logs/"
+  create_directories: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_to_file: true
+  log_file_path: "logs/mnist_cnn.log"
+  
+# Hardware Configuration
+hardware:
+  use_gpu: true  # Set to false if you don't have GPU
+  mixed_precision: false  # Enable for faster training on compatible GPUs

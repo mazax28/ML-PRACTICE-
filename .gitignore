@@ -1,0 +1,319 @@
+# Machine Learning Monorepo .gitignore
+# This file specifies which files and folders should be ignored by Git
+
+# =============================================================================
+# Python
+# =============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.env
+.venv
+
+# Pipenv
+Pipfile.lock
+
+# Poetry
+poetry.lock
+
+# pipenv
+Pipfile.lock
+
+# conda environments
+.conda/
+
+# =============================================================================
+# Jupyter Notebooks
+# =============================================================================
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IPython
+profile_default/
+ipython_config.py
+
+# Jupyter Widgets
+.jupyter-widgets/
+
+# JupyterLab settings
+.jupyter/
+
+# =============================================================================
+# Machine Learning Specific
+# =============================================================================
+
+# Trained models (uncomment if you want to track some models)
+models/*/saved_models/*.pkl
+models/*/saved_models/*.h5
+models/*/saved_models/*.pb
+models/*/saved_models/*.onnx
+models/*/saved_models/*.tflite
+models/*/saved_models/*.joblib
+
+# Model checkpoints
+models/*/checkpoints/
+models/*/logs/
+
+# TensorBoard logs
+models/*/tensorboard_logs/
+models/*/tb_logs/
+
+# MLflow tracking
+mlruns/
+.mlflow/
+
+# Weights & Biases
+wandb/
+
+# Sacred
+sacred_runs/
+
+# DVC (Data Version Control)
+.dvc/
+.dvcignore
+
+# =============================================================================
+# Data Files (Large datasets should not be in Git)
+# =============================================================================
+
+# Raw datasets (uncomment to ignore large data files)
+# datasets/raw/*.csv
+# datasets/raw/*.json
+# datasets/raw/*.xlsx
+# datasets/raw/*.parquet
+# datasets/raw/*.h5
+
+# Processed datasets
+# datasets/processed/*.csv
+# datasets/processed/*.json
+# datasets/processed/*.pkl
+
+# Image datasets
+# *.jpg
+# *.jpeg
+# *.png
+# *.gif
+# *.bmp
+# *.tiff
+
+# Video datasets
+# *.mp4
+# *.avi
+# *.mov
+# *.wmv
+
+# Audio datasets  
+# *.wav
+# *.mp3
+# *.flac
+
+# =============================================================================
+# Generated Files
+# =============================================================================
+
+# Model outputs and results
+models/*/plots/*.png
+models/*/plots/*.jpg
+models/*/plots/*.pdf
+models/*/plots/*.svg
+
+# Temporary results
+models/*/temp/
+models/*/tmp/
+
+# Log files
+*.log
+logs/
+models/*/logs/*.log
+
+# Configuration backups
+config_backup_*.yaml
+*.yaml.bak
+
+# =============================================================================
+# IDE and Editor Files
+# =============================================================================
+
+# Visual Studio Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Sublime Text
+*.sublime-*
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# =============================================================================
+# Operating System Files
+# =============================================================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =============================================================================
+# Backup and Temporary Files
+# =============================================================================
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Swap files
+*.swp
+*.swo
+
+# =============================================================================
+# Environment and Configuration
+# =============================================================================
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Configuration files with secrets
+secrets.yaml
+secrets.json
+.secrets/
+
+# API keys and tokens
+api_keys.txt
+tokens.txt
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# =============================================================================
+# Documentation Build
+# =============================================================================
+
+# Sphinx documentation
+docs/_build/
+docs/build/
+
+# =============================================================================
+# Custom Project Ignores
+# =============================================================================
+
+# Add your custom ignores here
+# Example:
+# my_custom_folder/
+# *.custom_extension
+
+# =============================================================================
+# Keep Important Empty Directories
+# =============================================================================
+
+# Keep directory structure but ignore contents
+# (Git doesn't track empty directories by default)
+
+# Uncomment these if you want to keep directory structure
+# datasets/raw/.gitkeep
+# datasets/processed/.gitkeep
+# models/*/saved_models/.gitkeep
+# models/*/plots/.gitkeep
+# models/*/results/.gitkeep
+# models/*/logs/.gitkeep

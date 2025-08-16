@@ -1,0 +1,71 @@
+# Iris Classifier Configuration
+# This file contains all the hyperparameters and settings for the Iris classification model
+
+# Model Configuration
+model:
+  type: "DecisionTreeClassifier"
+  hyperparameters:
+    max_depth: 5
+    min_samples_split: 4
+    min_samples_leaf: 2
+    random_state: 42
+
+# Alternative models to try (uncomment to use)
+# model:
+#   type: "RandomForestClassifier" 
+#   hyperparameters:
+#     n_estimators: 100
+#     max_depth: 5
+#     random_state: 42
+
+# model:
+#   type: "LogisticRegression"
+#   hyperparameters:
+#     random_state: 42
+#     max_iter: 1000
+
+# Dataset Configuration
+dataset:
+  name: "iris"
+  source: "sklearn.datasets.load_iris"
+  test_size: 0.3
+  validation_size: null  # Set to 0.2 for train/val/test split
+  random_state: 42
+  stratify: true
+
+# Preprocessing Configuration
+preprocessing:
+  normalize_features: true
+  normalization_method: "standard"  # "standard" or "minmax"
+  handle_missing_values: false
+  missing_value_strategy: "mean"    # "mean", "median", "mode", "drop"
+
+# Training Configuration
+training:
+  cross_validation_folds: 5
+  scoring_metric: "accuracy"
+  save_model: true
+  
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+  plot_confusion_matrix: true
+  plot_feature_importance: true
+  plot_roc_curve: true
+
+# Output Configuration
+output:
+  model_save_path: "saved_models/"
+  plots_save_path: "plots/"
+  results_save_path: "results/"
+  create_directories: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_to_file: false
+  log_file_path: "logs/iris_classifier.log"
